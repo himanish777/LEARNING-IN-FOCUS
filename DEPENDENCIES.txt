@@ -1,0 +1,108 @@
+═══════════════════════════════════════════════════════════════════════════════
+RTRP - Real-Time Reaction Processor | Dependencies & Setup Guide
+═══════════════════════════════════════════════════════════════════════════════
+
+BACKEND DEPENDENCIES (Python 3.8+)
+───────────────────────────────────
+
+To set up the backend environment, run:
+  cd backend
+  pip install -r requirements.txt
+
+Key dependencies:
+  • FastAPI >= 0.111.0 (API framework)
+  • SQLAlchemy >= 2.0.30 (Database ORM)
+  • Pydantic >= 2.7.1 (Data validation)
+  • PyTorch >= 2.2.0 (Deep learning framework)
+  • OpenCV >= 4.9.0 (Computer vision)
+  • Ultralytics >= 8.2.0 (YOLOv8 detection)
+  • MediaPipe >= 0.10.14 (Face/hand detection)
+  • Psycopg2 >= 2.9.9 (PostgreSQL driver)
+  • Bcrypt >= 4.0.0 (Password hashing)
+  • Python-Jose >= 3.3.0 (JWT tokens)
+  • Cloudinary >= 1.40.0 (Cloud storage)
+
+FRONTEND DEPENDENCIES (Node.js 16+)
+────────────────────────────────────
+
+To set up the frontend environment, run:
+  cd frontend
+  npm install
+
+Key dependencies:
+  • React >= 18.3.1 (UI framework)
+  • Vite >= 5.2.12 (Build tool)
+  • React Router >= 6.23.1 (Routing)
+  • Axios >= 1.7.2 (HTTP client)
+  • Recharts >= 2.12.7 (Charts/graphs)
+  • TailwindCSS >= 3.4.4 (Styling)
+  • Lucide React >= 0.395.0 (Icons)
+  • React Dropzone >= 14.2.3 (File uploads)
+  • React Hot Toast >= 2.4.1 (Notifications)
+
+AI MODEL FILES
+───────────────
+
+The backend includes AI models that need to be downloaded separately:
+
+1. Face Landmarker Model (MediaPipe)
+   Location: backend/app/ai/weights/face_landmarker.task
+   Download from: https://developers.google.com/mediapipe/solutions/vision/face_landmarker/
+   
+2. YOLOv8 Model (Ultralytics)
+   Location: backend/app/ai/weights/yolov8n.pt
+   Download from: https://github.com/ultralytics/yolov8
+   Command: yolo export model=yolov8n.pt format=pt
+
+DATABASE
+─────────
+
+PostgreSQL (recommended for production)
+  • Version: 12.0+
+  • Set connection string in backend/.env
+
+SQLite (used for development)
+  • Automatically created in backend/app/core/database.py
+
+ENVIRONMENT VARIABLES
+──────────────────────
+
+Create a .env file in the backend directory with:
+  DATABASE_URL=postgresql://user:password@localhost:5432/rtrp
+  JWT_SECRET=your-secret-key-here
+  CLOUDINARY_NAME=your-cloudinary-name
+  CLOUDINARY_API_KEY=your-api-key
+  CLOUDINARY_API_SECRET=your-secret
+
+DOCKER SETUP (Optional)
+────────────────────────
+
+To run with Docker Compose:
+  docker-compose up
+
+This will automatically build and start:
+  • Backend API (FastAPI)
+  • Frontend (Vite dev server)
+  • PostgreSQL database
+
+BUILD & RUN
+───────────
+
+Manual startup:
+  # Terminal 1 - Backend
+  cd backend
+  pip install -r requirements.txt
+  python -m uvicorn app.main:app --reload
+
+  # Terminal 2 - Frontend
+  cd frontend
+  npm install
+  npm run dev
+
+Or use the provided scripts:
+  Windows: .\start.ps1
+  Linux/Mac: bash start.sh
+
+═══════════════════════════════════════════════════════════════════════════════
+For more information, see the README files in each directory.
+═══════════════════════════════════════════════════════════════════════════════
